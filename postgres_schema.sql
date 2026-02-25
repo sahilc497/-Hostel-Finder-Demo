@@ -76,6 +76,14 @@ CREATE TABLE IF NOT EXISTS pg_listings (
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
+-- PG Images Table (multi-photo support)
+CREATE TABLE IF NOT EXISTS pg_images (
+    id SERIAL PRIMARY KEY,
+    pg_id INT NOT NULL REFERENCES pg_listings(id) ON DELETE CASCADE,
+    image_path VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Bookings Table
 CREATE TABLE IF NOT EXISTS bookings (
     id SERIAL PRIMARY KEY,
